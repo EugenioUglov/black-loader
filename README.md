@@ -81,7 +81,7 @@ const BlackLoaderBootstrapper = require('black-loader').default;
 
 ### BlackLoaderBootstrapper.create({ domElement } | { targetId })
 
-Initializes the loader component. Internally uses [project-asset-loader](https://www.npmjs.com/package/project-asset-loader) to load CSS and HTML assets.
+Initializes the loader component. CSS and HTML assets are bundled directly in the package.
 
 The loader HTML is injected into the target element and the loading overlay is displayed **exactly on that element** (it covers the target element).
 
@@ -101,7 +101,6 @@ The loader HTML is injected into the target element and the loading overlay is d
 
 ## Requirements
 
-- `project-asset-loader` (installed automatically as a dependency)
 - A DOM environment (browser)
 
 

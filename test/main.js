@@ -2,10 +2,10 @@ import BlackLoaderBootstrapper from '../dist/black-loader.esm.js';
 
 (async () => {
     // Pass the DOM element directly instead of targetId
-    const domElem = document.getElementById('btn');
+    const container = document.querySelector('#blackLoader');
 
     const controller = await BlackLoaderBootstrapper.create({
-        domElement: document.body,
+        domElement: container,
     });
 
     const btn = document.getElementById('btn');

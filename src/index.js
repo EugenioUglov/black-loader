@@ -1,10 +1,60 @@
-import ProjectAssetLoader from 'project-asset-loader';
 import BlackLoaderController from './controller.js';
 import BlackLoaderView from './view.js';
 
+// Inline CSS styles for the loader overlay
+const CSS = `
+/* Element-scoped loader hidden by default.
+   Stretched to exactly the size of the target element (never larger). */
+.global-loader {
+  display: none;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(255, 255, 255, 0.7);
+  z-index: 9999;
+  justify-content: center;
+  align-items: center;
+  box-sizing: border-box;
+}
+
+/* Show loader when the target element has the is-loading class */
+.is-loading .global-loader {
+  display: flex;
+}
+
+/* Simple CSS spinner. */
+.spinner {
+  height: 70%;
+  width: auto;
+  max-height: 50px;
+  max-width: 50px;
+  aspect-ratio: 1 / 1;
+  border: 5px solid #f3f3f3;
+  border-top: 5px solid #000000;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  box-sizing: border-box;
+  outline: rgba(0, 0, 0, 0.359) 1px solid;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+`;
+
+// Inline HTML template for the loader
+const HTML_TEMPLATE = `
+<div class="global-loader">
+  <div class="spinner"></div>
+</div>
+`;
+
 /**
  * BlackLoaderBootstrapper initializes and manages the black loader UI component.
- * It uses project-asset-loader internally to load CSS and HTML assets.
+ * It injects CSS and HTML directly into the target element without external dependencies.
  */
 class BlackLoaderBootstrapper {
   /**
@@ -22,20 +72,11 @@ class BlackLoaderBootstrapper {
    * @returns {Promise<BlackLoaderController>} A promise that resolves to a BlackLoaderController instance.
    */
   static async create({ domElement, targetId }) {
-    // Determine base path from the current script location for resolving asset URLs
-    const FEATURE_BASE_PATH = document.currentScript
-      ? document.currentScript.src.substring(0, document.currentScript.src.lastIndexOf('/') + 1)
-      : '';
-
-    // Initialize the asset loader as an internal dependency (not passed as a parameter)
-    const assetLoader = new ProjectAssetLoader();
-    assetLoader.setBasePath({ path: FEATURE_BASE_PATH });
-
     // Resolve the target element from either domElement or targetId
     let targetElement;
     if (domElement) {
       targetElement = domElement;
-      // Ensure the element has an id so the asset loader can inject HTML into it
+      // Ensure the element has an id
       if (!targetElement.id) {
         targetElement.id = `black-loader-${Math.random().toString(36).slice(2)}`;
       }
@@ -54,14 +95,13 @@ class BlackLoaderBootstrapper {
     const existingHtml = targetElement.innerHTML;
     targetElement.innerHTML = '';
 
-    // Load required assets in parallel: CSS styles and HTML template
-    const cssPromise = assetLoader.loadStyle({ path: 'style.css' });
-    const htmlPromise = assetLoader.loadMustacheHtmlToDomElementById({
-      targetId,
-      pathHtml: 'index.mustache',
-    });
+    // Inject CSS into document head via a <style> element
+    const styleEl = document.createElement('style');
+    styleEl.textContent = CSS;
+    document.head.appendChild(styleEl);
 
-    await Promise.all([cssPromise, htmlPromise]);
+    // Inject the loader HTML template into the target element
+    targetElement.innerHTML = HTML_TEMPLATE;
 
     // Restore existing content as a sibling of the injected loader.
     if (existingHtml.trim()) {

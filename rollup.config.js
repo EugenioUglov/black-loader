@@ -16,7 +16,6 @@ export default {
       sourcemap: true,
     },
   ],
-  external: ['project-asset-loader'],
   plugins: [
     resolve({
       browser: true,
