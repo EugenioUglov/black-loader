@@ -1,113 +1,120 @@
-# BlackLoader
+# black-loader Test Project
 
-A loading screen component for web applications that blocks UI interactions during asynchronous operations.
+This project demonstrates how to test the [black-loader](https://www.npmjs.com/package/black-loader) npm package — a loading screen component for web applications that blocks UI interactions during asynchronous operations.
+
+## What is black-loader?
+
+`black-loader` provides a loader overlay that covers a target DOM element and blocks user interactions while async operations are in progress.
+
+**Key features:**
+- Shows/hides a loading spinner overlay on any DOM element
+- Blocks page interactions during loading
+- Works as ES module, CommonJS, or via script tag
+- CSS and HTML assets are bundled directly in the package
+
+## Project Structure
+
+```
+test-black-loader/
+├── index.html              # HTML entry point
+├── package.json            # Project configuration and scripts
+├── README.md               # This file
+├── test-node.mjs           # Node.js import test
+├── src/
+│   ├── main.js             # Main application code
+│   └── style.css           # Application styles
+└── node_modules/
+    ├── black-loader/       # Installed package (v2.0.1)
+    └── vite/               # Bundler
+```
 
 ## Installation
 
 ```bash
-npm install black-loader
+npm install
 ```
+
+## Available Scripts
+
+| Script | Description |
+|--------|-------------|
+| `npm run dev` | Start Vite dev server at http://localhost:5173 |
+| `npm run build` | Build for production (output to `dist/`) |
+| `npm run preview` | Preview production build locally |
+| `npm run test:node` | Run Node.js import test |
 
 ## Usage
 
-### As an ES module
+### With bundler (Vite/Webpack/Rollup)
 
-#### Passing a DOM element directly (recommended)
 ```javascript
 import BlackLoaderBootstrapper from 'black-loader';
 
-(async () => {
-  const domElem = document.getElementById('blackLoader');
+const controller = await BlackLoaderBootstrapper.create({
+  domElement: document.getElementById('loaderTarget'),
+});
 
-  const controller = await BlackLoaderBootstrapper.create({
-    domElement: domElem, // loader will appear exactly on this element
-  });
+// Show loader
+controller.startLoading();
 
-  // Show the loader on that element
-  controller.startLoading();
-
-  // Hide the loader after an async operation completes
-  setTimeout(() => {
-    controller.stopLoading();
-  }, 3000);
-})();
+// Hide loader after async operation
+setTimeout(() => {
+  controller.stopLoading();
+}, 3000);
 ```
 
-#### Passing targetId (alternative)
-```javascript
-import BlackLoaderBootstrapper from 'black-loader';
+### API
 
-(async () => {
-  const controller = await BlackLoaderBootstrapper.create({
-    targetId: 'blackLoader',
-  });
+#### `BlackLoaderBootstrapper.create({ domElement } | { targetId })`
 
-  controller.startLoading();
-  setTimeout(() => controller.stopLoading(), 3000);
-})();
+Initializes the loader component on a target element.
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `domElement` | `HTMLElement` | The DOM element where the loader is injected and shown. |
+| `targetId` | `string` | ID of the target element (used if `domElement` is not provided). |
+
+**Returns:** `Promise<BlackLoaderController>`
+
+#### `BlackLoaderController`
+
+| Method | Description |
+|--------|-------------|
+| `startLoading()` | Shows the loader overlay and blocks interactions. |
+| `stopLoading()` | Hides the loader overlay and restores interactions. |
+
+## How to Test
+
+### 1. Start the dev server
+
+```bash
+npm run dev
 ```
 
-### As a CommonJS module
+Open http://localhost:5173/ in your browser.
 
-```javascript
-const BlackLoaderBootstrapper = require('black-loader').default;
+### 2. Run the tests
 
-(async () => {
-  const controller = await BlackLoaderBootstrapper.create({
-    targetId: 'blackLoader',
-  });
+The test page provides three buttons:
 
-  controller.startLoading();
+- **Show Loader** — activates the overlay on the target element
+- **Hide Loader** — removes the overlay
+- **Auto Test (3 sec)** — automatically shows and hides the loader with a 3-second delay
 
-  setTimeout(() => {
-    controller.stopLoading();
-  }, 3000);
-})();
+Watch the log panel on the page for real-time action messages.
+
+### 3. Node.js import test
+
+```bash
+npm run test:node
 ```
 
-### In the browser via script tag
-
-```html
-<script type="module">
-  import BlackLoaderBootstrapper from 'https://cdn.jsdelivr.net/npm/black-loader@latest/dist/black-loader.esm.js';
-
-  const controller = await BlackLoaderBootstrapper.create({
-    targetId: 'blackLoader',
-  });
-</script>
-```
-
-## API
-
-### BlackLoaderBootstrapper.create({ domElement } | { targetId })
-
-Initializes the loader component. CSS and HTML assets are bundled directly in the package.
-
-The loader HTML is injected into the target element and the loading overlay is displayed **exactly on that element** (it covers the target element).
-
-**Parameters:**
-
-| Name | Type | Description |
-|------|------|-------------|
-| `domElement` | `HTMLElement` | The DOM element where the loader HTML is injected and on which the loader overlay is shown. |
-| `targetId` | `string` | The ID of the DOM element where the loader HTML is injected and on which the loader overlay is shown. Used only if `domElement` is not provided. |
-
-**Returns:**
-
-`Promise<BlackLoaderController>` - A controller instance with the following methods:
-
-- `startLoading()` - Shows the loader overlay and blocks page interactions.
-- `stopLoading()` - Hides the loader overlay and restores page interactions.
+This verifies that the module imports correctly in Node.js (it will throw `document is not defined` because black-loader requires a browser DOM environment).
 
 ## Requirements
 
 - A DOM environment (browser)
-
-
-## Support ☕🤗
-
-If you find this package useful, you can
-[![Buy Me A Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-ffdd00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black)](https://buymeacoffee.com/eugeniouglb)
+- Node.js 18+ for development tooling
 
 ## License
 

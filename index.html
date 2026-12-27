@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>black-loader Test</title>
+</head>
+<body>
+  <div id="app">
+    <h1>black-loader Test (with Vite bundler)</h1>
+
+    <div class="card" id="loaderTarget">
+      <h2>Target Element</h2>
+      <p>This element will be covered by the loader during loading.</p>
+    </div>
+
+    <div class="controls">
+      <button id="btnStart" class="btn" disabled>Show Loader</button>
+      <button id="btnStop" class="btn" disabled>Hide Loader</button>
+      <button id="btnAuto" class="btn" disabled>Auto Test (3 sec)</button>
+      <div id="status" class="status">Initializing...</div>
+    </div>
+
+    <div class="log" id="log">
+      <div class="log-entry"><span class="timestamp">[Initialization]</span> Page loaded</div>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

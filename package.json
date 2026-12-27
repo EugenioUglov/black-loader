@@ -1,39 +1,28 @@
 {
-  "name": "black-loader",
+  "name": "test-black-loader",
+  "version": "1.0.0",
+  "description": "Testing black-loader package",
+  "main": "index.js",
   "type": "module",
-  "version": "2.0.2",
-  "description": "A loading screen component for web applications that blocks UI interactions during async operations.",
-  "main": "dist/black-loader.cjs.js",
-  "module": "dist/black-loader.esm.js",
-  "exports": {
-    ".": {
-      "import": "./dist/black-loader.esm.js",
-      "require": "./dist/black-loader.cjs.js"
-    }
-  },
-  "types": "dist/index.d.ts",
   "scripts": {
-    "build": "rollup -c && node -e \"const fs=require('fs');fs.copyFileSync('style.css','dist/style.css');fs.copyFileSync('index.mustache','dist/index.mustache');fs.copyFileSync('style.css','test/style.css');fs.copyFileSync('index.mustache','test/index.mustache')\"",
-    "dev": "rollup -c -w"
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test:node": "node test-node.mjs"
   },
   "keywords": [
+    "black-loader",
     "loader",
     "loading",
     "ui",
-    "blocker",
-    "spinner"
+    "blocker"
   ],
   "author": "",
   "license": "MIT",
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/EugenioUglov/black-loader.git"
+  "dependencies": {
+    "black-loader": "^2.0.1"
   },
-  "dependencies": {},
   "devDependencies": {
-    "@rollup/plugin-commonjs": "^28.0.0",
-    "@rollup/plugin-node-resolve": "^16.0.0",
-    "@rollup/plugin-terser": "^0.3.0",
-    "rollup": "^4.0.0"
+    "vite": "^8.4.6"
   }
 }

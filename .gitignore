@@ -1,30 +1,40 @@
 # Dependencies
 node_modules/
+.pnp/
+.pnp.js
 
 # Build output
 dist/
+dist-ssr/
+*.local
 
-# Logs
+# Logs and package manager caches
+logs/
+*.log
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
+lerna-debug.log*
+.npm
+.eslintcache
 
-# Environment files
+# Environment variables
 .env
-.env.local
-.env.*.local
+.env.*
+!.env.example
 
-# OS files
-.DS_Store
-Thumbs.db
+# Testing and coverage
+coverage/
+*.tsbuildinfo
 
-# IDE
-.vscode/
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
 .idea/
-*.swp
-*.swo
-
-# Test cache
-test/style.css
-test/index.mustache
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
